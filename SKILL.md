@@ -9,7 +9,7 @@ Complete, zero-Blender, real-footage music edit pipeline. Drop 1–5 raw videos 
 
 ## Core Aesthetic Rules (Battle-Tested)
 
-- **Clean Matte Difference-Blend Typography:** Wide geometric uppercase sans (`Montserrat Black`) centered at `50% x 50%` with `mix-blend-mode: difference` — white text auto-inverts to black/navy over bright fuselage and crisp white/cyan over dark shadows or helmets.
+- **Clean Matte Difference-Blend Typography (Subject-Visible Scale):** Wide geometric uppercase sans (`Montserrat Black`) centered at `50% x 50%` with `mix-blend-mode: difference` — white text auto-inverts to black/navy over bright fuselage and crisp white/cyan over dark shadows or helmets. Keep sizing compact (`~11.8%` height normal / `~15.0%` emphasis, clamped to `<= 62%` frame width, `128px / 162px` on 1080p) so the aircraft and flying moments remain clearly visible rather than swallowed by oversized words.
 - **Zero Clutter by Default:** No shiny gold/neon fonts, no unrequested title banners or outro text screens (`KAAN-1`, `TEST 02`, etc.), no cinema letterbox bars unless explicitly requested.
 - **Exact Whisper Sync + Zero-Text Instrumental Sections:** Every vocal word comes from `faster-whisper` word timestamps (with manual spelling polish and zero gaps/overlaps). Pure piano/guitar/instrumental sections keep **zero text** and cut strictly on detected beat/chord peaks.
 - **Signature Safe Zone:** Optional single-line lowercase signature (`biyikliteknisyen | edit byemir__`) at `bottom: 92px` (`8.5%` on 1080p), `22px`, `white-space: nowrap` — never covers the subject or gets clipped by social UI bars.

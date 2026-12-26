@@ -28,10 +28,10 @@ class TestInvertKineticEdit(unittest.TestCase):
         self.assertEqual(norm[2]["e"], 1.40)   # 0.60s real pause preserved
 
     def test_clamp_font_size_prevents_horizontal_overflow(self) -> None:
-        short_fs = render_invert_html.clamp_font_size("GO", 1920, 235)
-        long_fs = render_invert_html.clamp_font_size("OVERDRIVE", 1920, 235)
-        self.assertEqual(short_fs, 235)
-        self.assertLessEqual(long_fs * len("OVERDRIVE") * 0.68, 1920 * 0.78 + 5)
+        short_fs = render_invert_html.clamp_font_size("GO", 1920, 162)
+        long_fs = render_invert_html.clamp_font_size("OVERDRIVE", 1920, 162)
+        self.assertEqual(short_fs, 162)
+        self.assertLessEqual(long_fs * len("OVERDRIVE") * 0.68, 1920 * 0.62 + 5)
 
     def test_build_html_uses_css_grid_for_glitch_and_safe_signature(self) -> None:
         cfg = {
@@ -56,6 +56,8 @@ class TestInvertKineticEdit(unittest.TestCase):
         self.assertIn("mix-blend-mode: difference;", doc)
         self.assertIn("grid-area: 1 / 1;", doc)
         self.assertIn("bottom: 92px;", doc)
+        self.assertIn("font-size:162px", doc)
+        self.assertIn("font-size:127px", doc)
         self.assertIn("biyikliteknisyen | edit byemir__", doc)
         self.assertNotIn('id="hud-ambient"', doc)
         self.assertNotIn('id="outro"', doc)

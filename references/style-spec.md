@@ -10,8 +10,8 @@ Derived from high-retention military aviation lyric edits (`16:9` 1920x1080 / 12
 | Casing | `UPPERCASE` (Turkish-aware `i -> İ`, `ı -> I`) | Single word per Whisper timestamp slot |
 | Placement | Dead center (`50%`, `50%`) | Locked over subject center mass |
 | Blend mode | `mix-blend-mode: difference` | White `#FFFFFF` fill auto-inverts underlying RGB |
-| Font size (1080p) | `175px – 185px` normal, `215px – 235px` emphasis (clamped `<= 78%` width) | Zero neon/gold glow or drop-shadows |
-| Entrance tween | `scale: 1.09–1.14 -> 1.0`, `opacity: 0 -> 1`, `0.07s`, `power4.out` | Crisp percussive snap; no slow fade-outs |
+| Font size (1080p) | `124px – 132px` normal (`~11.8% H`), `155px – 165px` emphasis (`~15.0% H`), clamped `<= 62%` width | Compact subject-visible scale so aircraft silhouette/wings stay clearly readable behind/around text; zero neon/gold glow |
+| Entrance tween | `scale: 1.06–1.10 -> 1.0`, `opacity: 0 -> 1`, `0.07s`, `power4.out` | Crisp percussive snap without swallowing the subject on beat 1 |
 
 ## 2. Word Visual Modes & Zero-Text Instrumental Sections
 
