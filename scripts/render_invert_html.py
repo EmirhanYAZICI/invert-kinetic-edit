@@ -181,7 +181,8 @@ def build_html(cfg: dict) -> str:
 
     ret_w = int(round(min(W, H) * 0.34))
     ret_h = int(round(min(W, H) * 0.25))
-    sig_fs = max(14, int(round(min(W, H) * 0.025)))
+    sig_fs = int(cfg.get("sig_size", max(16, int(round(min(W, H) * 0.0204)))))
+    sig_bottom = int(cfg.get("sig_bottom_px", int(round(H * 0.085))))
 
     return f"""<!doctype html>
 <html lang="tr">
@@ -362,13 +363,14 @@ def build_html(cfg: dict) -> str:
   .sig-text {{
     position: absolute;
     left: 50%;
-    bottom: 4.5%;
+    bottom: {sig_bottom}px;
     transform: translateX(-50%);
-    color: rgba(255,255,255,0.78);
+    color: rgba(255,255,255,0.82);
     font-size: {sig_fs}px;
-    letter-spacing: 0.26em;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
     text-transform: lowercase;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+    text-shadow: 0 2px 12px rgba(0,0,0,0.92);
   }}
 </style>
 </head>
