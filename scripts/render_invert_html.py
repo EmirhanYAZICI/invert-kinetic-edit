@@ -121,10 +121,10 @@ def build_html(cfg: dict) -> str:
                 f'{{scale:1,opacity:1,duration:0.07,ease:"power4.out"}}, {round(s, 3)});'
             )
             tweens.append(
-                f'tl.fromTo("#{wid} .s1", {{x:-14}}, {{x:4,duration:{round(min(0.18, dur), 3)},ease:"steps(4)"}}, {round(s, 3)});'
+                f'tl.fromTo("#{wid} .s1", {{x:-14}}, {{x:0,duration:{round(min(0.16, dur), 3)},ease:"steps(4)"}}, {round(s, 3)});'
             )
             tweens.append(
-                f'tl.fromTo("#{wid} .s3", {{x:14}}, {{x:-4,duration:{round(min(0.18, dur), 3)},ease:"steps(4)"}}, {round(s, 3)});'
+                f'tl.fromTo("#{wid} .s3", {{x:14}}, {{x:0,duration:{round(min(0.16, dur), 3)},ease:"steps(4)"}}, {round(s, 3)});'
             )
         else:
             inner = (
@@ -226,11 +226,11 @@ def build_html(cfg: dict) -> str:
   }}
   .word-stage {{
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
   }}
   .w-main, .w-slice {{
+    grid-area: 1 / 1;
     display: block;
     color: #ffffff;
     font-weight: 900;
@@ -239,13 +239,7 @@ def build_html(cfg: dict) -> str:
     white-space: nowrap;
     user-select: none;
   }}
-  .w-slice {{
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-  }}
-  .w-slice.s1 {{ position: relative; left: auto; top: auto; transform: none; clip-path: inset(0 0 66% 0); }}
+  .w-slice.s1 {{ clip-path: inset(0 0 66% 0); }}
   .w-slice.s2 {{ clip-path: inset(33% 0 33% 0); }}
   .w-slice.s3 {{ clip-path: inset(66% 0 0 0); }}
 
