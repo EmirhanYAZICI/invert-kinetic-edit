@@ -31,11 +31,11 @@ import os
 import sys
 
 
-def clamp_font_size(word: str, width: int, base_size: int, max_ratio: float = 0.78) -> int:
-    # Wide geometric uppercase glyphs average ~0.68em width
+def clamp_font_size(word: str, width: int, base_size: int, max_ratio: float = 0.62) -> int:
+    # Wide geometric uppercase glyphs average ~0.68em width; 62% max width keeps subject visible
     est_width_per_px = max(1, len(word)) * 0.68
     max_by_width = int((width * max_ratio) / est_width_per_px)
-    return max(42, min(base_size, max_by_width))
+    return max(38, min(base_size, max_by_width))
 
 
 def build_html(cfg: dict) -> str:
@@ -43,8 +43,9 @@ def build_html(cfg: dict) -> str:
     H = int(cfg.get("height", 720))
     FPS = int(cfg.get("fps", 30))
     DUR = float(cfg["duration"])
-    base_size_normal = int(cfg.get("font_size", round(min(W, H) * 0.17)))
-    base_size_emph = int(cfg.get("emph_size", round(min(W, H) * 0.22)))
+    # Subject-visible scale: compact enough that aircraft wings/canopy remain clearly visible
+    base_size_normal = int(cfg.get("font_size", round(min(W, H) * 0.118)))
+    base_size_emph = int(cfg.get("emph_size", round(min(W, H) * 0.150)))
 
     clips = []
     tweens = []
@@ -117,14 +118,14 @@ def build_html(cfg: dict) -> str:
                 f'data-duration="{round(dur, 3)}" data-track-index="{tr}">{inner}</div>'
             )
             tweens.append(
-                f'tl.fromTo("#{wid} .word-stage", {{scale:1.16,opacity:0}}, '
+                f'tl.fromTo("#{wid} .word-stage", {{scale:1.10,opacity:0}}, '
                 f'{{scale:1,opacity:1,duration:0.07,ease:"power4.out"}}, {round(s, 3)});'
             )
             tweens.append(
-                f'tl.fromTo("#{wid} .s1", {{x:-14}}, {{x:0,duration:{round(min(0.16, dur), 3)},ease:"steps(4)"}}, {round(s, 3)});'
+                f'tl.fromTo("#{wid} .s1", {{x:-10}}, {{x:0,duration:{round(min(0.15, dur), 3)},ease:"steps(4)"}}, {round(s, 3)});'
             )
             tweens.append(
-                f'tl.fromTo("#{wid} .s3", {{x:14}}, {{x:0,duration:{round(min(0.16, dur), 3)},ease:"steps(4)"}}, {round(s, 3)});'
+                f'tl.fromTo("#{wid} .s3", {{x:10}}, {{x:0,duration:{round(min(0.15, dur), 3)},ease:"steps(4)"}}, {round(s, 3)});'
             )
         else:
             inner = (
@@ -136,7 +137,7 @@ def build_html(cfg: dict) -> str:
                 f'<div id="{wid}" class="clip tx diff-clip" data-start="{round(s, 3)}" '
                 f'data-duration="{round(dur, 3)}" data-track-index="{tr}">{inner}</div>'
             )
-            s0 = 1.14 if emph else 1.09
+            s0 = 1.09 if emph else 1.06
             tweens.append(
                 f'tl.fromTo("#{wid} .w-main", {{scale:{s0},opacity:0}}, '
                 f'{{scale:1,opacity:1,duration:0.07,ease:"power4.out"}}, {round(s, 3)});'
